@@ -18,7 +18,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/effects/round_checkbox.h"
 #include "ui/widgets/buttons.h"
 #include "ui/widgets/popup_menu.h"
-#include "ui/painter.h"
 #include "window/window_separate_id.h"
 #include "window/window_session_controller.h"
 
@@ -27,6 +26,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_menu_icons.h"
 #include "styles/style_widgets.h"
 
+#include <QtGui/QPainter>
 // AyuGram includes
 #include "styles/style_ayu_icons.h"
 
@@ -43,7 +43,7 @@ public:
 	void setSelected(bool selected, anim::type animated);
 
 	void paintUserpicOverlay(
-		Painter &p,
+		QPainter &p,
 		const style::PeerListItem &st,
 		int x,
 		int y,
@@ -85,7 +85,7 @@ void SelectableContactRow::setSelected(
 }
 
 void SelectableContactRow::paintUserpicOverlay(
-		Painter &p,
+		QPainter &p,
 		const style::PeerListItem &st,
 		int x,
 		int y,
@@ -264,12 +264,17 @@ base::unique_qptr<Ui::PopupMenu> ContactsListController::rowContextMenu(
 	if (selecting() || !Selectable(row)) {
 		return nullptr;
 	}
+	const auto id = row->id();
 	auto result = base::make_unique_q<Ui::PopupMenu>(
 		parent,
 		st::popupMenuWithIcons);
 	result->addAction(
 		tr::lng_context_select_msg(tr::now),
-		crl::guard(this, [=] { toggleSelected(row); }),
+		crl::guard(this, [=] {
+			if (const auto row = delegate()->peerListFindRow(id)) {
+				toggleSelected(row);
+			}
+		}),
 		&st::menuIconSelect);
 	return result;
 }
