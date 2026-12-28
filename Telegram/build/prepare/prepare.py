@@ -61,6 +61,7 @@ usedPrefix = os.path.realpath(os.path.join(libsDir, 'local'))
 
 optionsList = [
     'skip-release',
+    'skip-debug',
     'build-stackwalk',
     'qt-asserts',
 ]
@@ -318,6 +319,11 @@ def filterByPlatform(commands):
                     inscope = False
                 elif len(scopes) == 1:
                     continue
+            if 'debug' in scopes:
+                if 'skip-debug' in options:
+                    inscope = False
+                elif len(scopes) == 1:
+                    continue
             if 'asserts' in scopes:
                 inscope = inscope and 'qt-asserts' in options
             skip = inscope if m.group(1) == '!' else not inscope
@@ -432,12 +438,16 @@ getch = _Getch()
 
 def runStages():
     onlyStages = []
+    untilStage = None
     rebuildStale = False
     for arg in sys.argv[1:]:
         if arg in options:
             continue
         elif arg == 'silent':
             rebuildStale = True
+            continue
+        elif arg.startswith('until:'):
+            untilStage = arg[len('until:'):]
             continue
         found = False
         for stage in stages:
@@ -467,6 +477,8 @@ def runStages():
         checkResult = 'Forced' if len(onlyStages) > 0 else checkCacheKey(stage)
         if checkResult == 'Good':
             print('SKIPPING')
+            if untilStage and stage['name'] == untilStage:
+                break
             continue
         elif checkResult == 'NotFound':
             print('NOT FOUND, ', end='')
@@ -507,6 +519,8 @@ def runStages():
             print(prefix + ': FAILED')
             finish(1)
         writeCacheKey(stage)
+        if untilStage and stage['name'] == untilStage:
+            break
 
 if customRunCommand:
     os.chdir(executePath)
@@ -723,19 +737,19 @@ mac:
 stage('openssl3', """
     git clone -b openssl-3.5.10 https://github.com/openssl/openssl openssl3
     cd openssl3
-win32:
+win32_debug:
     perl Configure no-shared no-tests debug-VC-WIN32 /FS
-win64:
+win64_debug:
     perl Configure no-shared no-tests debug-VC-WIN64A /FS
-winarm:
+winarm_debug:
     perl Configure no-shared no-tests debug-VC-WIN64-ARM /FS
-win:
+win_debug:
     jom -j%NUMBER_OF_PROCESSORS% build_libs
     mkdir out.dbg
     move libcrypto.lib out.dbg
     move libssl.lib out.dbg
     move ossl_static.pdb out.dbg
-release:
+win_debug_release:
     move out.dbg\\ossl_static.pdb out.dbg\\ossl_static
     jom clean
     move out.dbg\\ossl_static out.dbg\\ossl_static.pdb
@@ -1738,6 +1752,8 @@ win:
     SET CONFIGURATIONS=-debug
     SET ASSERTS=
 release:
+    SET CONFIGURATIONS=-release
+win_debug_release:
     SET CONFIGURATIONS=-debug-and-release
 win_asserts:
     SET ASSERTS=-force-asserts
@@ -1793,8 +1809,10 @@ win:
         -D LCMS2_INCLUDE_DIR="%LCMS2_DIR%\\include" ^
         -D LCMS2_LIBRARIES="%LCMS2_DIR%\\out\\Release\\src\\liblcms2.a"
 
+win_debug:
     cmake --build . --config Debug
     cmake --install . --config Debug
+win:
     cmake --build .
     cmake --install .
 """)
@@ -1824,8 +1842,9 @@ win:
         -DTG_OWT_OPENH264_INCLUDE_PATH=$OPENH264_PATH \
         -DTG_OWT_FFMPEG_INCLUDE_PATH=$FFMPEG_PATH \
         -DTG_OWT_DAV1D_INCLUDE_PATH=$DAV1D_PATH
+win_debug:
     cmake --build out --config Debug
-release:
+win_release:
     cmake --build out --config Release
 mac:
     MOZJPEG_PATH=$USED_PREFIX/include

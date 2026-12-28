@@ -53,7 +53,7 @@ public:
 	QMargins rightActionMargins() const override;
 	bool rightActionDisabled() const override;
 	void rightActionPaint(
-		Painter &p,
+		QPainter &p,
 		int x,
 		int y,
 		int outerWidth,
@@ -123,7 +123,7 @@ bool SelectableContactRow::rightActionDisabled() const {
 }
 
 void SelectableContactRow::rightActionPaint(
-		Painter &p,
+		QPainter &p,
 		int x,
 		int y,
 		int outerWidth,

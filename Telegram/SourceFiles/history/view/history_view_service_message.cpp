@@ -239,7 +239,7 @@ struct ServiceTimeMetrics {
 }
 
 void PaintServiceTime(
-		Painter &p,
+		QPainter &p,
 		not_null<const Ui::ChatStyle*> st,
 		int left,
 		int top,
@@ -1223,7 +1223,7 @@ void EmptyPainter::paint(
 			rect);
 		p.setPen(st->msgServiceFg());
 		p.setFont(st::msgServiceFont->f);
-		p.drawTextLeft(
+		Ui::DrawTextLeft(p, 
 			rect.left() + st::msgPadding.left(),
 			rect.top() + st::msgServicePadding.top(),
 			width,

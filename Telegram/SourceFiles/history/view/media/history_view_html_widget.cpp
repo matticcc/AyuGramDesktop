@@ -206,7 +206,7 @@ QRect HtmlWidget::runButtonRect() const {
 }
 
 void HtmlWidget::drawRunButton(
-		Painter &p,
+		QPainter &p,
 		const PaintContext &context) const {
 	const auto accent = context.messageStyle()->msgServiceFg->c;
 	const auto &font = st::ayuWidgetRunFont;
@@ -534,7 +534,7 @@ void HtmlWidget::draw(QPainter &p, const PaintContext &context) const {
 }
 
 void HtmlWidget::drawRuntime(
-		Painter &p,
+		QPainter &p,
 		const PaintContext &context,
 		QRect card) const {
 	rememberPlacement();
