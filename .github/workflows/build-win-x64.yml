@@ -1,13 +1,6 @@
 name: Windows x64 Release
 
 on:
-  push:
-    branches:
-      - ayugram-7.5.4
-    paths-ignore:
-      - 'docs/**'
-      - '**.md'
-      - '!docs/building-win*.md'
   workflow_dispatch:
 
 env:
@@ -98,6 +91,7 @@ jobs:
         run: |
           cd /d %TBUILD%
           set CARGO_INCREMENTAL=0
+          set SKIP_DUMPSYMS=1
           %TBUILD%\AyuGramDesktop\Telegram\build\prepare\win.bat skip-debug silent until:crashpad
 
       - name: Prune Stage 1 Libraries
@@ -190,6 +184,7 @@ jobs:
         run: |
           cd /d %TBUILD%
           set CARGO_INCREMENTAL=0
+          set SKIP_DUMPSYMS=1
           %TBUILD%\AyuGramDesktop\Telegram\build\prepare\win.bat skip-debug silent
 
       - name: Prune Stage 2 Libraries

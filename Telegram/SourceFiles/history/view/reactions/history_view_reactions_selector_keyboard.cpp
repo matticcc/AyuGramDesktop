@@ -8,6 +8,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "history/view/reactions/history_view_reactions_selector_keyboard.h"
 
 #include "chat_helpers/emoji_list_widget.h"
+#include "data/data_peer.h"
+#include "history/history.h"
 #include "history/history_item.h"
 #include "ui/widgets/popup_menu.h"
 #include "ui/widgets/scroll_area.h"

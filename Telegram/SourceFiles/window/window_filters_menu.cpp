@@ -393,7 +393,7 @@ void FiltersMenu::refresh() {
 	const auto maxLimit = (reorderAll ? 1 : 0)
 		+ Data::PremiumLimits(&_session->session()).dialogFiltersCurrent();
 	const auto premiumFrom = (reorderAll ? 0 : 1) + maxLimit;
-	if (!reorderAll && !settings.hideAllChatsFolder()) {
+	if (!reorderAll && !AyuSettings::getInstance().hideAllChatsFolder()) {
 		_reorder->addPinnedInterval(0, 1);
 	}
 	_reorder->addPinnedInterval(
@@ -477,7 +477,7 @@ void FiltersMenu::refresh() {
 	// so we have to restore it.
 	_scroll.scrollToY(oldTop);
 
-	if (settings.hideAllChatsFolder()
+	if (AyuSettings::getInstance().hideAllChatsFolder()
 		&& _session->widget()->sessionContent()) {
 		_session->setActiveChatsFilter(filters->lookupId(0));
 	}

@@ -1935,6 +1935,7 @@ win:
     %THIRDPARTY_DIR%\\msys64\\usr\\bin\\sed -i "s/STREQUAL/MATCHES/" td/generate/CMakeLists.txt
     mkdir out
     cd out
+win_debug:
     mkdir Debug
     cd Debug
     cmake ^
@@ -1955,8 +1956,8 @@ win:
         -DTD_E2E_ONLY=ON ^
         ../..
     cmake --build . --config Debug
-release:
     cd ..
+win_release:
     mkdir Release
     cd Release
     cmake ^

@@ -196,6 +196,7 @@ struct Photo::Streamed {
 	::Media::Streaming::FrameRequest frozenRequest;
 	QImage frozenFrame;
 	QImage roundingMask;
+	std::array<QImage, 4> roundingCorners;
 };
 
 Photo::Streamed::Streamed(

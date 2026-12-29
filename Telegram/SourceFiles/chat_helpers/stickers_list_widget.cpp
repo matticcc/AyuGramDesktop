@@ -3394,6 +3394,7 @@ void StickersListWidget::mouseReleaseEvent(QMouseEvent *e) {
 						.document = document,
 						.options = { .fromStickerSet = fromStickerSet },
 						.messageSendingFrom = from,
+					});
 				});
 
 				if (settings.stickerConfirmation() && _requireConfirmation) {
