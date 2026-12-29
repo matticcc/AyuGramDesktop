@@ -872,9 +872,6 @@ void FiltersMenu::applyReorder(
 		return;
 	}
 
-	// AyuGram hideAllChatsFolder
-	const auto &settings = AyuSettings::getInstance();
-
 	const auto filters = &_session->session().data().chatsFilters();
 	const auto &list = filters->list();
 	Assert(oldPosition >= 0 && oldPosition < list.size());
